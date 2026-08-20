@@ -1,4 +1,4 @@
-# 🚗 Phân tích Lưu lượng Giao thông tại Vòng xuyến qua Ảnh Hàng không
+# 🚗 Phân tích lưu lượng giao thông tại vòng xuyến qua ảnh hàng không
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![YOLOv11](https://img.shields.io/badge/YOLOv11-Ultralytics-00FFFF.svg)](https://github.com/ultralytics/ultralytics)
@@ -42,28 +42,27 @@ Xây dựng hệ thống nhận diện phương tiện tự động sử dụng 
 
 ### Roundabout Aerial Images (YOLO Format)
 
-**Link Dataset:** [Google Drive Folder](#) *(Cập nhật link thực tế)*
+**Link Dataset:** [https://drive.google.com/drive/folders/1MoA-wyoB4oWI8mJQj9avDAmyuvqDz4Jk?usp=drive_link]
 
 ### Thống kê Dataset
 
 | Tập dữ liệu | Số lượng ảnh | Tỷ lệ (%) |
 |-------------|--------------|-----------|
-| Train       | [TBD]        | ~70%      |
-| Validation  | [TBD]        | ~20%      |
-| Test        | [TBD]        | ~10%      |
+| Train       | 656          | ~70%      |
+| Validation  | 93           | ~10%      |
+| Test        | 190          | ~20%      |
 
 ### Phân bố các lớp đối tượng
 
-| Class      | Số lượng | Tỷ lệ (%) | Kích thước TB (pixels) |
-|------------|----------|-----------|------------------------|
-| Car        | [TBD]    | [TBD]%    | [TBD]                  |
-| Truck      | [TBD]    | [TBD]%    | [TBD]                  |
-| Bus        | [TBD]    | [TBD]%    | [TBD]                  |
-| Motorcycle | [TBD]    | [TBD]%    | [TBD]                  |
-| Other      | [TBD]    | [TBD]%    | [TBD]                  |
+| Class      | Số lượng | 
+|------------|----------|
+| Car        | 15168    | 
+| Truck      | 134      | 
+| Bus        | 110      | 
+| Van        | 33       | 
+| Cycle      | 328      |
 
 ### Đặc điểm dữ liệu
-- 📐 **Độ phân giải:** [TBD] x [TBD] pixels
 - 🎥 **Góc chụp:** Top-down (từ trên xuống)
 - 🏷️ **Format:** YOLO (txt annotations)
 - 🌍 **Bối cảnh:** Vòng xuyến giao thông đô thị
@@ -76,74 +75,31 @@ Xây dựng hệ thống nhận diện phương tiện tự động sử dụng 
 - RAM: 16GB+
 - GPU: NVIDIA với ≥6GB VRAM (khuyến nghị)
 
-### Cài đặt dependencies
-
-```bash
-# Clone repository
-git clone [repository-url]
-cd roundabout-traffic-analysis
-
-# Tạo virtual environment
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# hoặc
-venv\Scripts\activate  # Windows
-
-# Cài đặt packages
-pip install -r requirements.txt
-```
-
-### Requirements.txt
-
-```txt
-ultralytics>=8.0.0
-torch>=2.0.0
-torchvision>=0.15.0
-opencv-python>=4.8.0
-numpy>=1.24.0
-pandas>=2.0.0
-matplotlib>=3.7.0
-seaborn>=0.12.0
-scikit-learn>=1.3.0
-optuna>=3.3.0
-pyyaml>=6.0
-pillow>=10.0.0
-tqdm>=4.65.0
-```
-
 ## 📁 Cấu trúc dự án
 
 ```
 roundabout-traffic-analysis/
-├── data/
-│   ├── raw/                    # Dữ liệu gốc
-│   ├── train/
-│   │   ├── images/
-│   │   └── labels/
-│   ├── val/
-│   │   ├── images/
-│   │   └── labels/
-│   └── test/
-│       ├── images/
-│       └── labels/
-├── configs/
-│   └── roundabout.yaml         # Cấu hình YOLO dataset
-├── notebooks/
-│   └── capstone_analysis.ipynb # Notebook chính
+├── dataset/                  
+│   ├── images/
+│   |   ├── train/
+|   |   ├── test/
+│   │   └── val/
+│   ├── labels/
+│   |   ├── train/
+|   |   ├── test/
+│   |   └── val/
+│   └── dataset.yaml         # Cấu hình YOLO dataset
+├── training/
+│   ├── preparation_data.ipynb       
+│   ├── training_YOLO_medium.ipynb     
+│   └── training_YOLO_small.ipynb       
 ├── models/
-│   ├── yolov11s_default/       # YOLOv11s baseline
-│   ├── yolov11s_optuna/        # YOLOv11s + Optuna
-│   ├── yolov11m_default/       # YOLOv11m baseline
-│   └── yolov11m_optuna/        # YOLOv11m + Optuna
-├── results/
-│   ├── eda/                    # EDA visualizations
-│   ├── training/               # Training metrics
-│   ├── evaluation/             # Evaluation results
-│   └── result_vis/             # Prediction visualizations
-├── scripts/
-│   ├── data_preparation.py
-│   ├── train_optuna.py
-│   └── evaluate.py
+│   ├── yolov11_small/       # YOLOv11s baseline/optuna
+│   └── yolov11_medium/     # YOLOv11m baseline/optuna
+├── source/
+│   ├── detector.py          
+│   └── tracker.py            
+├── app.py
 ├── README.md
 └── requirements.txt
 ```
@@ -161,19 +117,9 @@ roundabout-traffic-analysis/
 #### Heatmap Analysis
 - 🗺️ **Heatmap vị trí tâm vật thể:** Phát hiện spatial bias
 - 📍 **Nhận xét:** 
-  - Vùng biên trái (x < 0.3): [TBD]
-  - Vùng trung tâm: [TBD]
-  - Phân bố theo hướng di chuyển: [TBD]
-
-#### Kết quả EDA
-
-| Metric                    | Giá trị      |
-|---------------------------|--------------|
-| Số ảnh trung bình/class   | [TBD]        |
-| Số đối tượng TB/ảnh       | [TBD]        |
-| Kích thước bbox nhỏ nhất  | [TBD] pixels |
-| Kích thước bbox lớn nhất  | [TBD] pixels |
-| Tỷ lệ chồng lấn (IoU>0.5) | [TBD]%       |
+  - Vùng biên trái: x < 0.3
+  - Vùng trung tâm: y ≈ 0.5
+  - Các phương tiện không phân bố đều mà tập trung theo làn đường ( chủ yếu nằm bên trái )
 
 ### 2️⃣ Data Preparation
 
@@ -188,224 +134,64 @@ Dựa trên phân tích Heatmap, các kỹ thuật augmentation được áp d�
 | Vertical Flip   | p=0.3           | Tăng tính đa dạng góc nhìn               |
 | Scale           | 0.8-1.2         | Xử lý biến đổi kích thước do độ cao UAV |
 | Mosaic          | p=0.8           | Tăng khả năng phát hiện đối tượng nhỏ    |
-| MixUp           | p=0.1           | Regularization, giảm overfitting         |
-
 #### Cấu hình Dataset (roundabout.yaml)
 
 ```yaml
 # Dataset paths
-path: ./data
-train: train/images
-val: val/images
-test: test/images
-
-# Classes
-nc: [TBD]  # number of classes
-names: 
-  0: car
-  1: truck
-  2: bus
-  3: motorcycle
-  # [Thêm các class khác]
-
-# Image settings
-imgsz: 640
+path: /path/
+train: images/train
+val: images/val
+test: images/test
+nc: 5
+names:
+- car
+- cycle
+- bus
+- truck
+- van
 ```
 
 #### Consistency Check
-- ✅ Kiểm tra file ảnh thiếu label: **[TBD] files**
-- ✅ Kiểm tra label thiếu ảnh: **[TBD] files**
-- ✅ Kiểm tra format bounding box: **Pass/Fail**
+- ✅ Kiểm tra file ảnh thiếu label: **0 files**
+- ✅ Kiểm tra label thiếu ảnh: **0 files**
+- ✅ Kiểm tra format bounding box: **Pass**
 
 ### 3️⃣ Model Training
 
 #### Cấu hình Huấn luyện
 
 **Tham số chung:**
-- **Image Size:** 640x640 (hoặc 480x480)
-- **Batch Size:** [TBD]
-- **Epochs:** [TBD]
+- **Image Size:** 480x480
+- **Batch Size:** 16
+- **Epochs:** 30
 - **Device:** CUDA
-
-#### So sánh các mô hình
-
-| Model            | Params | GFLOPs | imgsz | Epochs | Learning Rate | Optimizer |
-|------------------|--------|--------|-------|--------|---------------|-----------|
-| YOLOv11s Default | 9.4M   | 21.5   | 640   | [TBD]  | 0.01          | AdamW     |
-| YOLOv11s Optuna  | 9.4M   | 21.5   | 640   | [TBD]  | [TBD]         | [TBD]     |
-| YOLOv11m Default | 20.1M  | 68.0   | 640   | [TBD]  | 0.01          | AdamW     |
-| YOLOv11m Optuna  | 20.1M  | 68.0   | 640   | [TBD]  | [TBD]         | [TBD]     |
-
-#### Optuna Hyperparameter Search
-
-**Search Space:**
-
-```python
-{
-    'lr0': [1e-5, 1e-2],           # Initial learning rate
-    'lrf': [0.01, 0.1],            # Final learning rate factor
-    'momentum': [0.6, 0.98],       # SGD momentum
-    'weight_decay': [0.0, 0.001],  # Optimizer weight decay
-    'warmup_epochs': [0, 5],       # Warmup epochs
-    'box': [0.02, 0.2],            # Box loss gain
-    'cls': [0.2, 4.0],             # Class loss gain
-    'degrees': [0.0, 45.0],        # Rotation augmentation
-    'translate': [0.0, 0.2],       # Translation augmentation
-    'scale': [0.0, 0.9],           # Scale augmentation
-    'fliplr': [0.0, 1.0],          # Horizontal flip probability
-    'mosaic': [0.0, 1.0],          # Mosaic augmentation probability
-}
-```
-
-**Optimization Settings:**
-- **Trials:** [TBD]
-- **Objective:** Maximize mAP@50
-- **Sampler:** TPE (Tree-structured Parzen Estimator)
-- **Pruner:** MedianPruner
-
-#### Training Progress
-
-**YOLOv11s Default:**
-```
-[TBD - Training logs sẽ được cập nhật]
-```
-
-**YOLOv11s Optuna:**
-```
-Best Trial: [TBD]
-Best mAP@50: [TBD]
-Best Hyperparameters:
-  - lr0: [TBD]
-  - momentum: [TBD]
-  - weight_decay: [TBD]
-  [...]
-```
-
-**YOLOv11m Default:**
-```
-[TBD - Training logs sẽ được cập nhật]
-```
-
-**YOLOv11m Optuna:**
-```
-Best Trial: [TBD]
-Best mAP@50: [TBD]
-Best Hyperparameters:
-  - lr0: [TBD]
-  - momentum: [TBD]
-  - weight_decay: [TBD]
-  [...]
-```
 
 ## 📈 Kết quả
 
 ### So sánh Hiệu năng Tổng thể
 
-| Model            | mAP@50 | mAP@50-95 | Precision | Recall | F1-Score | Inference Time (ms) |
-|------------------|--------|-----------|-----------|--------|----------|---------------------|
-| YOLOv11s Default | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]    | [TBD]               |
-| YOLOv11s Optuna  | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]    | [TBD]               |
-| YOLOv11m Default | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]    | [TBD]               |
-| YOLOv11m Optuna  | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]    | [TBD]               |
-
-### Hiệu năng Chi tiết theo Lớp (Per-class Performance)
-
-#### YOLOv11s Default
-
-| Class      | mAP@50 | mAP@50-95 | Precision | Recall | Support |
-|------------|--------|-----------|-----------|--------|---------|
-| Car        | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Truck      | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Bus        | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Motorcycle | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Other      | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-
-#### YOLOv11s Optuna
-
-| Class      | mAP@50 | mAP@50-95 | Precision | Recall | Support |
-|------------|--------|-----------|-----------|--------|---------|
-| Car        | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Truck      | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Bus        | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Motorcycle | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Other      | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-
-#### YOLOv11m Default
-
-| Class      | mAP@50 | mAP@50-95 | Precision | Recall | Support |
-|------------|--------|-----------|-----------|--------|---------|
-| Car        | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Truck      | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Bus        | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Motorcycle | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Other      | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-
-#### YOLOv11m Optuna
-
-| Class      | mAP@50 | mAP@50-95 | Precision | Recall | Support |
-|------------|--------|-----------|-----------|--------|---------|
-| Car        | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Truck      | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Bus        | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Motorcycle | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
-| Other      | [TBD]  | [TBD]     | [TBD]     | [TBD]  | [TBD]   |
+| Model            | mAP@50 | mAP@50-95 | Precision | Recall | 
+|------------------|--------|-----------|-----------|--------|
+| YOLOv11s Default | 0.85   | 0.61      | 0.86      | 0.83   | 
+| YOLOv11s Optuna  | 0.88   | 0.65      | 0.88      | 0.84   |
+| YOLOv11m Default | 0.86   | 0.64      | 0.87      | 0.82   | 
+| YOLOv11m Optuna  | 0.92   | 0.7       | 0.89      | 0.87   | 
 
 ### Improvement từ Optuna Optimization
 
-| Model Comparison        | Δ mAP@50 | Δ mAP@50-95 | Δ Precision | Δ Recall |
-|-------------------------|----------|-------------|-------------|----------|
-| YOLOv11s (Optuna - Default) | [TBD]    | [TBD]       | [TBD]       | [TBD]    |
-| YOLOv11m (Optuna - Default) | [TBD]    | [TBD]       | [TBD]       | [TBD]    |
+| Model Comparison            | Δ mAP@50 | Δ mAP@50-95 | Δ Precision | Δ Recall |
+|-----------------------------|----------|-------------|-------------|----------|
+| YOLOv11s (Optuna - Default) | 0.03     | 0.04        | 0.02        | 0.01     |
+| YOLOv11m (Optuna - Default) | 0.06     | 0.06        | 0.02        | 0.05     |
 
-### Training Curves
-
-**[TBD - Thêm biểu đồ]**
-- Loss curves (train/val)
-- mAP progression
-- Learning rate schedule
-- Augmentation impact
 
 ## 🔍 Đánh giá mô hình
-
-### Confusion Matrix Analysis
-
 #### Nhận xét chung:
-- **Truck vs Bus:** [TBD - Phân tích nhầm lẫn do góc nhìn top-down]
-- **Car vs Motorcycle:** [TBD - Phân tích về kích thước tương đồng]
-- **False Positives:** [TBD - Các trường hợp phát hiện sai]
-- **False Negatives:** [TBD - Các trường hợp bỏ sót]
-
-### IoU Analysis - Spatial Distribution
-
-| Vùng không gian | Avg IoU | Precision | Recall | Số lượng dự đoán |
-|-----------------|---------|-----------|--------|------------------|
-| Biên trái (x<0.3) | [TBD] | [TBD]     | [TBD]  | [TBD]            |
-| Trung tâm (0.3≤x≤0.7) | [TBD] | [TBD] | [TBD]  | [TBD]            |
-| Biên phải (x>0.7) | [TBD] | [TBD]     | [TBD]  | [TBD]            |
+- Cả hai mô hình vẫn bị ảnh hưởng bởi mất cân bằng dữ liệu (data imbalance): Mô hình hoạt động tốt với các lớp chiếm ưu thế như car, nhưng gặp khó khăn với các đối tượng ít xuất hiện và có kích thước nhỏ như cycle, truck, van. Kết quả này khá phù hợp do môi trường roundabout thường có mật độ phương tiện cao và kèm với dữ liệu từ góc nhìn top down. 
 
 **Nhận xét:**
-- Vùng biên trái có tỉ lệ lỗi cao hơn do: [TBD]
-- Đề xuất cải thiện: [TBD]
-
-### Precision-Recall Curve
-
-**[TBD - Thêm biểu đồ PR Curve cho từng class]**
-
-**Phân tích:**
-- **Lớp có mAP cao nhất:** [TBD] - Lý do: [TBD]
-- **Lớp có mAP thấp nhất:** [TBD] - Lý do: [TBD]
-- **Mối liên hệ với Class Distribution:** [TBD]
-- **Ảnh hưởng của kích thước đối tượng:** [TBD]
-
-### Failure Case Analysis
-
-#### False Positives (Phát hiện sai)
-1. **Trường hợp 1:** [TBD - Mô tả và ảnh minh họa]
-2. **Trường hợp 2:** [TBD - Mô tả và ảnh minh họa]
-
-#### False Negatives (Bỏ sót)
-1. **Trường hợp 1:** [TBD - Mô tả và ảnh minh họa]
-2. **Trường hợp 2:** [TBD - Mô tả và ảnh minh họa]
+- Sự tập trung dày đặc tại một khu vực nhỏ có thể khiến mô hình bị "overfitting", khi gặp ảnh có object ở bên phải.
+- Đề xuất cải thiện: cân bằng dữ liệu, chủ yếu là xoay ngẫu nhiên, lật và mosaic.
 
 #### Các yếu tố ảnh hưởng:
 - ☁️ Điều kiện ánh sáng/thời tiết
@@ -453,19 +239,16 @@ Best Hyperparameters:
 2. ✅ Áp dụng Optuna để tối ưu hóa hyperparameters tự động
 3. ✅ So sánh đa mô hình (YOLOv11s vs YOLOv11m)
 4. ✅ Phân tích chuyên sâu hiệu năng theo từng lớp và vùng không gian
-5. ✅ [TBD - Thêm các thành tựu cụ thể dựa trên kết quả]
 
 ### Bài học kinh nghiệm
 1. 📚 **Augmentation strategy:** Tầm quan trọng của việc phân tích data trước khi chọn augmentation
 2. 🎯 **Hyperparameter tuning:** Optuna giúp tìm được bộ tham số tối ưu hiệu quả
 3. 🔍 **Diagnostic analysis:** Confusion matrix và spatial analysis giúp phát hiện điểm yếu
 4. ⚖️ **Trade-offs:** Cân bằng giữa model size, accuracy và inference speed
-5. [TBD - Thêm bài học từ thực nghiệm]
 
 ### Hạn chế
-1. ⚠️ [TBD - Liệt kê các hạn chế của mô hình/dataset]
-2. ⚠️ [TBD - Các challenge chưa giải quyết được]
-3. ⚠️ [TBD - Điều kiện áp dụng thực tế]
+1. ⚠️ Dữ liệu bị mất cân bàng giữa các object dẫn đến dễ nhận nhầm và dễ bỏ sót các object hiếm
+2. ⚠️ Demo cho giao thông Việt Nam không mang lại hiệu quả cao do giao thông Việt Nam phức tạp và góc quay camera bị lệch.
 
 ### Hướng phát triển tiếp theo
 - 🚀 Triển khai real-time detection trên edge devices
@@ -477,26 +260,18 @@ Best Hyperparameters:
 
 1. **YOLOv11 Paper:** [Ultralytics YOLOv11 Documentation](https://docs.ultralytics.com/)
 2. **Optuna:** [Optuna Documentation](https://optuna.readthedocs.io/)
-3. **Aerial Object Detection:** [TBD - Related papers]
-4. **Traffic Analysis:** [TBD - Related papers]
 
 ## 👥 Tác giả
 
-- **Họ tên:** [TBD]
+- **Họ tên:** Huỳnh Thị Yến Linh
 - **Email:** [TBD]
 - **Khóa học:** Machine and Deep Learning 03
 - **Thời gian:** Tháng 3, 2026
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgments
 
 - Ultralytics team for YOLOv11
 - Optuna contributors
-- [TBD - Dataset creators]
-- [TBD - Mentors/Instructors]
 
 ---
 
